@@ -1,0 +1,95 @@
+{
+  "note": "nightreview/1 test vectors. Do not change.",
+  "single": {
+    "entry": {
+      "type": "review",
+      "shop": "example.shop",
+      "id": "1",
+      "piece": "",
+      "stars": "",
+      "name": "",
+      "words": "",
+      "date": ""
+    },
+    "leaf": "b90507508de61925c08b7fbcae442d1ec4454df96ddf5fbbfb9a451b6fc435a3"
+  },
+  "days": [
+    {
+      "spec": "nightreview/1",
+      "shop": "example.shop",
+      "day": "2026-12-17",
+      "number": 20804,
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entries": [
+        {
+          "type": "review",
+          "shop": "example.shop",
+          "id": "101",
+          "piece": "42 · Proof of Work Tee",
+          "stars": "5",
+          "name": "Sam R.",
+          "words": "Fits true to size. Heavy cotton, print still sharp.",
+          "date": "2026-12-17T03:04:05Z",
+          "leaf": "59a53d7026b379a407cb737d975add8fab75f2a9ad7917a5f9570d22a3445d7e"
+        },
+        {
+          "type": "review",
+          "shop": "example.shop",
+          "id": "102",
+          "piece": "7 · Night Hoodie",
+          "stars": "4",
+          "name": "Kim",
+          "words": "Runs a little big — go one size down.\nLovely colour.",
+          "date": "2026-12-17T09:10:11Z",
+          "leaf": "94d0ef27e833af4da3d012c4a51d61ce0f11d002b5deb811bc85f3c7d99d1dc4"
+        },
+        {
+          "type": "review",
+          "shop": "example.shop",
+          "id": "103",
+          "piece": "7 · Night Hoodie",
+          "stars": "3",
+          "name": "Zoë W.",
+          "words": "Bueno 👍",
+          "date": "2026-12-17T23:59:59Z",
+          "leaf": "2a624836c8fee9de32833af7045b2c114748bb5af50a8a8920e1f456633d642b"
+        }
+      ],
+      "merkle": "cceb32abd4d6f6e1a4ce935645a2b72a08109c62c727fc57eda48b185a6bddf5",
+      "root": "ab2f2a2a32073e1eb300abe80de7f273f8ffb9b5d9bb1f4a3b44039a80598858"
+    },
+    {
+      "spec": "nightreview/1",
+      "shop": "example.shop",
+      "day": "2026-12-19",
+      "number": 20806,
+      "prev": "ab2f2a2a32073e1eb300abe80de7f273f8ffb9b5d9bb1f4a3b44039a80598858",
+      "entries": [
+        {
+          "type": "changed",
+          "shop": "example.shop",
+          "id": "102",
+          "piece": "7 · Night Hoodie",
+          "stars": "5",
+          "name": "Kim",
+          "words": "Washed it: still lovely. Five stars.",
+          "date": "2026-12-19T01:00:00Z",
+          "leaf": "87fe4a30d408061b089d277be8cafc54dad69a67fd27cc085c6c4fa9a1b995c6"
+        },
+        {
+          "type": "removed",
+          "shop": "example.shop",
+          "id": "103",
+          "piece": "7 · Night Hoodie",
+          "stars": "",
+          "name": "",
+          "words": "",
+          "date": "2026-12-19T02:00:00Z",
+          "leaf": "bb970a2e4f1de48f2d066c6c3559df6c6d978e3800e1acb6556cf35c273eee40"
+        }
+      ],
+      "merkle": "75cb02f9ff616593abaf0505dd99cf0ea98a785644a46e53c615767c393fa6b7",
+      "root": "941ab97bd4105dbdedf7f0da79689aa9cb6b9a4b2e1475d936c1e7fc65ac6b84"
+    }
+  ]
+}

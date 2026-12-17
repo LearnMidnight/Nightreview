@@ -1,0 +1,10 @@
+NightReview
+Copyright 2026 LearnMidnight and contributors
+
+This project includes code adapted from midnight-examples
+(https://github.com/midnightntwrk/midnight-examples), Copyright (C) Midnight
+Foundation, licensed under the Apache License, Version 2.0:
+
+  helper/src/wallet.ts, helper/src/config.ts, helper/src/providers.ts,
+  helper/src/sim.ts (from examples/leaderboard), and the patterns in
+  contract/index.ts, contract/witnesses.ts and contract/nightreview.compact.

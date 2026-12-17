@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Compiler output (rebuilt by `npm run compile`)
+contract/managed/
+
+# Secrets and private state: never commit
+.env
+.env.*
+!.env.example
+helper/.wallet-state/
+helper/midnight-level-db/
+midnight-level-db/
+*.key
+
+# Logs and builds
+logs/
+*.log
+dist/
+.DS_Store

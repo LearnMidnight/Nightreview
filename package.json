@@ -1,0 +1,16 @@
+{
+  "name": "nightreview",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tamper-evident shop reviews, recorded on Midnight one day at a time.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+  "workspaces": ["helper"],
+  "scripts": {
+    "test": "node --test test/nightreview.test.mjs",
+    "check": "node check/check.mjs",
+    "compile": "compact compile contract/nightreview.compact contract/managed/nightreview",
+    "compile:fast": "compact compile --skip-zk contract/nightreview.compact contract/managed/nightreview"
+  }
+}

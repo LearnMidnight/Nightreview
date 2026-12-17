@@ -1,0 +1,63 @@
+// NightReview: a shop's reviews, recorded on Midnight one day at a time.
+// SPDX-License-Identifier: Apache-2.0
+//
+// What it stores, and nothing else:
+//
+// - PUBLIC: the shop's name (as the shop gives it), a hash of the shop's
+//   secret key (`owner`), and for each recorded day its number (days since
+//   1 January 1970, UTC) and its root: 32 bytes that sum up every review
+//   entry of that day and every day before it (see SPEC.md). No review, no
+//   name and no email ever comes here; only the root.
+// - PRIVATE: the shop's secret key. It proves the caller is the shop; only its
+//   domain-separated hash is stored, as in midnight-examples' private-tip-jar.
+//
+// The rules: only the shop can record; a day is recorded once and can never be
+// changed (a Map key is written once here and never removed); days go forward
+// only, so nothing can be slipped in before a day already recorded.
+//
+// Written against Compact language 0.29 (compiler 0.37.0), following the
+// patterns of the verified examples in midnightntwrk/midnight-examples.
+// NOT YET COMPILED OR RUN: see README.md, "Status".
+
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+// The shop, as it names itself (for example "nullifier.io"). Set once.
+export sealed ledger shop: Opaque<"string">;
+
+// Hash of the shop's secret key, written once at deployment. `sealed`: no
+// circuit can change it, so the right to record can't be taken over.
+export sealed ledger owner: Bytes<32>;
+
+// Day number => that day's root.
+export ledger roots: Map<Uint<32>, Bytes<32>>;
+
+// The last day recorded (0 before the first).
+export ledger lastDay: Uint<32>;
+
+// The shop's secret key, from the shop's own private state.
+witness shopSecretKey(): Bytes<32>;
+
+constructor(shopName: Opaque<"string">) {
+  shop = disclose(shopName);
+  owner = disclose(ownerKey(shopSecretKey()));
+}
+
+// Domain-separated owner key: the same secret used for another contract gives
+// a different value here, so the two can't be linked.
+export pure circuit ownerKey(sk: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "nightreview:owner:"), sk]);
+}
+
+// Record one day's root. Only the shop; each day once; days in order.
+export circuit record(day: Uint<32>, root: Bytes<32>): [] {
+  assert(ownerKey(shopSecretKey()) == owner, "Only the shop can record");
+
+  const d = disclose(day);
+  assert(d > lastDay, "Days are recorded in order, each once");
+  assert(!roots.member(d), "That day is already recorded");
+
+  roots.insert(d, disclose(root));
+  lastDay = d;
+}
